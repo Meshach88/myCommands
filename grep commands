@@ -1,0 +1,16 @@
+request: Please I will need all the subjects that payvice uses to send mail
+grep -R "\->subject(" app/ | sed -E "s/.*->subject\(['\"]([^'\"]+)['\"].*/\1/" | sort | uniq
+sample result:
+Congratulations, You have successfully purchased (
+Invitation to Payvice Agent: Join the hustle
+Login Notify
+New POS Terminal Purchase (
+Payvice OTP (Verification Code)
+VPN Access Attempt Report
+Welcome Onboard Payvice Agent. New Outlet Created
+Your Outlet 
+Your Outlet weekly performance report
+Your Payvice account has been locked
+app//Mail/UpgradeAlert.php:        return $this->view('emails.upgrade_alert', ["upgrade" => $this->upgrade, "new" => $this->new])->subject($this->new ? 'New Payvice Upgrade Request Submitted' : "Payvice Upgrade Request Updated");
+app//Notifications/UpgradeAcknowledgement.php:            ->subject($this->upgrade->approved ? 'Your Payvice Upgrade Request Has Been Approved' : 'Your Payvice Upgrade Request Has Been Received');
+app//Notifications/UserActivityNotification.php:            ->subject($this->switchSubject());

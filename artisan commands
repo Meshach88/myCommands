@@ -1,0 +1,2 @@
+To test mail service
+Mail::raw('This is a test message from Payvice.', function($message){$message->to('meshachogochukwu@gmail.com')->subject('Test mail from Payvice');})
